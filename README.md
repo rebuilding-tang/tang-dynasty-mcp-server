@@ -1,5 +1,7 @@
 # tang-dynasty-mcp · 《重建大唐》知识库 MCP Server
 
+[![tang-dynasty-mcp MCP server](https://glama.ai/mcp/servers/rebuilding-tang/tang-dynasty-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/rebuilding-tang/tang-dynasty-mcp-server)
+
 > **Summary (English):** *tang-dynasty-mcp* is a standard [Model Context Protocol](https://modelcontextprotocol.io) server (stdio transport) that exposes *Rebuilding the Tang* — a triple-reviewed, evidence-graded research knowledge base on Tang-dynasty China (618–907), 12 volumes / 84 topic studies — as four read-only tools any MCP client can call: `list_topics`, `search_topics`, `get_topic`, `get_volume_review`. Every claim in the corpus carries an evidence grade (A: primary-source attested / B: mainstream scholarly inference / C: disputed / D: later legend, collected only as a misconception). Volume 12 is a de-mythologizing layer about later imagination of the Tang and is flagged with a warning in every response that touches it — it is **not** historical fact. Server code is MIT; the corpus data is CC BY-NC-SA 4.0.
 
 ## 这是什么
@@ -111,3 +113,8 @@ claude mcp add tang-dynasty -- /path/to/tang-mcp-server/.venv/bin/tang-dynasty-m
 - **数据**（`data/` 下的全部知识库文本）：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享），全文许可见知识库仓库根目录的 LICENSE 文件：https://github.com/rebuilding-tang/tang-dynasty-knowledge-base
 
 数据来源：《重建大唐》知识库（十二卷 84 专题，三审定稿）。
+
+
+## Try it on Glama
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/rebuilding-tang/tang-dynasty-mcp-server), where you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
