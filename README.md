@@ -8,8 +8,8 @@
 
 本项目把这套知识库包装成一个标准 MCP Server：任何支持 MCP 的 AI 客户端（Claude Desktop、Muse 等）都能直接检索、阅读专题全文与各卷三审报告，把带等级标注的考据结论用作生成约束与事实校验。服务器全部只读，索引只在内存中建立，运行时不联网、不写盘。
 
-- 知识库仓库：https://github.com/baldwinbaldwino9kyia4-dotcom/tang-dynasty-knowledge-base
-- 在线检索站：https://baldwinbaldwino9kyia4-dotcom.github.io/tang-dynasty-knowledge-base/
+- 知识库仓库：https://github.com/rebuilding-tang/tang-dynasty-knowledge-base
+- 在线检索站：https://rebuilding-tang.github.io/tang-dynasty-knowledge-base/
 
 ## 工具
 
@@ -26,7 +26,13 @@
 
 需要 Python ≥ 3.10。语料已随本仓库放在 `data/` 目录下（84 专题＋12 份三审报告＋专项复核＋总研究地图，共 98 个文件），服务器默认读取自身旁边的 `data/`；也可以用环境变量 `TANG_MCP_DATA_DIR` 指向任意其他数据目录。
 
-pip 方式：
+一行安装（uvx，语料随包一并安装，无需克隆）：
+
+```bash
+uvx --from git+https://github.com/rebuilding-tang/tang-dynasty-mcp-server tang-dynasty-mcp
+```
+
+pip 方式（克隆后）：
 
 ```bash
 cd tang-mcp-server
@@ -57,7 +63,20 @@ uv run tang-dynasty-mcp
 }
 ```
 
-uv 写法：
+uvx 写法（免克隆，推荐）：
+
+```json
+{
+  "mcpServers": {
+    "tang-dynasty": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/rebuilding-tang/tang-dynasty-mcp-server", "tang-dynasty-mcp"]
+    }
+  }
+}
+```
+
+uv 写法（已克隆时）：
 
 ```json
 {
@@ -89,6 +108,6 @@ claude mcp add tang-dynasty -- /path/to/tang-mcp-server/.venv/bin/tang-dynasty-m
 ## 授权（双授权）
 
 - **代码**：MIT 许可，全文见 [LICENSE-CODE](LICENSE-CODE)。
-- **数据**（`data/` 下的全部知识库文本）：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享），全文许可见知识库仓库根目录的 LICENSE 文件：https://github.com/baldwinbaldwino9kyia4-dotcom/tang-dynasty-knowledge-base
+- **数据**（`data/` 下的全部知识库文本）：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享），全文许可见知识库仓库根目录的 LICENSE 文件：https://github.com/rebuilding-tang/tang-dynasty-knowledge-base
 
 数据来源：《重建大唐》知识库（十二卷 84 专题，三审定稿）。
